@@ -7,16 +7,16 @@ const MOCK_COMPARISONS = [
     title: '🔥 주방 후드 & 가스레인지 기름때 제거',
     beforeDesc: '누런 유기물 찌든때와 기름 얼룩으로 덮인 환기구 상태',
     afterDesc: '베이킹소다 비닐팩 스팀 청소 기법으로 복원된 신축 상태',
-    beforeImg: 'https://images.unsplash.com/photo-1563453392212-326f5e854473?w=800&auto=format&fit=crop&q=60',
-    afterImg: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800&auto=format&fit=crop&q=80',
+    beforeImg: '/assets/2_Edited.png',
+    afterImg: '/assets/2-1_Edited.png',
   },
   {
     id: 'bathroom-mold',
     title: '🦠 욕실 타일 틈새 곰팡이 박멸',
     beforeDesc: '습기로 인해 실리콘과 타일 메지에 까만 곰팡이가 가득한 모습',
     afterDesc: '락스 휴지 밀착 요법 4시간 방치 후 샤워 수압으로 씻겨진 백색 메지',
-    beforeImg: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop&q=60',
-    afterImg: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&auto=format&fit=crop&q=80',
+    beforeImg: '/assets/3-2_Edited.png',
+    afterImg: '/assets/3-1_Edited.png',
   }
 ];
 

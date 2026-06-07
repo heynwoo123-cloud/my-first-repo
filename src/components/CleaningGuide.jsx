@@ -350,7 +350,7 @@ const getAdaptedWarnings = (warnings, weather) => {
   return dynamicWarnings;
 };
 
-export default function CleaningGuide({ housingId, zoneId, onBack, onResetWizard, weather }) {
+export default function CleaningGuide({ housingId, zoneId, onBack, onResetWizard, onGoHome, weather }) {
   const data = CLEANING_DATA[housingId];
   const zone = data?.zones.find((z) => z.id === zoneId);
 
@@ -608,6 +608,9 @@ export default function CleaningGuide({ housingId, zoneId, onBack, onResetWizard
           </button>
           <button onClick={onResetWizard} className="btn-secondary reset-wizard-btn large-btn" title="주거 선택 및 진단 단계부터 완전히 다시 설정합니다.">
             <span>🔄 진단 재설정</span>
+          </button>
+          <button onClick={onGoHome} className="btn-secondary go-home-btn large-btn" title="처음 홈 화면으로 돌아갑니다.">
+            <span>🏠 홈으로</span>
           </button>
         </div>
         <span className="location-indicator">
@@ -873,6 +876,13 @@ export default function CleaningGuide({ housingId, zoneId, onBack, onResetWizard
           </ul>
         </div>
 
+      </div>
+
+      {/* 🏠 하단 홈 화면 복귀 배너 및 버튼 */}
+      <div className="guide-bottom-actions text-center" style={{ marginTop: '40px', padding: '10px 0', display: 'flex', justifyContent: 'center' }}>
+        <button onClick={onGoHome} className="btn-primary huge-btn pulse-button" style={{ padding: '16px 48px', fontSize: '1.1rem', borderRadius: '12px' }}>
+          🏠 청소 완료 및 홈 화면으로 돌아가기
+        </button>
       </div>
 
       {/* 🍯 준비물별 꿀팁 팝업 모달 */}

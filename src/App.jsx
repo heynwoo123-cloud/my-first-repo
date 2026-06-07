@@ -221,6 +221,8 @@ export default function App() {
     setSelectedZone(null);
     setSelectedHousing(null);
     setQuizStarted(false);
+    setOfflineMode(false); // 홈으로 돌아갈 때 한눈에 보기/인쇄 상태도 꺼줍니다.
+    window.scrollTo({ top: 0, behavior: 'smooth' }); // 화면 맨 위로 부드럽게 스크롤
   };
 
   const handleResetWizard = () => {
@@ -364,44 +366,19 @@ export default function App() {
                         📍 {z.icon} {z.name} 구역 ({z.desc})
                       </h4>
 
-                      <div className="print-steps-table">
-                        <div className="print-table-header">
-                          <span className="col-step">단계</span>
-                          <span className="col-desc">상세 조치 요령</span>
+                      <div className="print-compact-card" style={{ padding: '16px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.92rem', textAlign: 'left', color: '#1e293b', lineHeight: '1.6' }}>
+                        <div>
+                          <strong>🚶‍♂️ 청소 순서:</strong> {z.steps.map(s => s.title).join(' ➔ ')}
                         </div>
-                        {z.steps.map(s => (
-                          <div key={s.step} className="print-table-row">
-                            <span className="col-step">STEP {s.step}. {s.title}</span>
-                            <span className="col-desc">{s.desc}</span>
+                        <div>
+                          <strong>🛠️ 준비 도구:</strong> {z.tools.map(tool => `[${tool}]`).join(', ')}
+                        </div>
+                        {z.deepDive && Object.keys(z.deepDive).length > 0 && (
+                          <div>
+                            <strong>💡 해결 꿀팁:</strong> {Object.keys(z.deepDive).map(k => z.deepDive[k].title).join(', ')}
                           </div>
-                        ))}
+                        )}
                       </div>
-
-                      <div className="print-meta-grid">
-                        <div className="meta-item print-prep-box">
-                          <strong>🛠️ [청소 시작 전 준비 및 필수 도구]</strong>
-                          <div style={{ marginTop: '6px', fontSize: '0.9rem', color: '#334155', lineHeight: '1.5' }}>
-                            • <strong>사전 준비:</strong> 창문을 열어 환기를 시작하고, 필요한 안전 보호구(장갑, 마스크 등)를 착용하세요.<br />
-                            • <strong>필수 준비물:</strong> {z.tools.map(tool => `[${tool}]`).join(', ')}
-                          </div>
-                        </div>
-                        <div className="meta-item warning-meta">
-                          <strong>⚠️ 주의할 사항:</strong> {z.warnings.join(' / ')}
-                        </div>
-                      </div>
-
-                      {z.deepDive && Object.keys(z.deepDive).length > 0 && (
-                        <div className="print-deep-dives">
-                          <strong>💡 맞춤 특수 오염 격파법:</strong>
-                          <ul className="print-deep-list">
-                            {Object.keys(z.deepDive).map(k => (
-                              <li key={k}>
-                                <u>{z.deepDive[k].title}</u>: {z.deepDive[k].desc}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
                     </div>
                   ))}
                   <hr className="print-divider" />
@@ -430,6 +407,7 @@ export default function App() {
                 zoneId={selectedZone}
                 onBack={() => setSelectedZone(null)}
                 onResetWizard={handleResetWizard}
+                onGoHome={resetFlow}
                 weather={weather}
               />
             )}
@@ -467,7 +445,7 @@ export default function App() {
           <hr className="section-divider" />
           <BeforeAfterSlider />
           <hr className="section-divider" />
-          <ReviewSection />
+          <ReviewSection user={user} />
         </section>
       )}
 
