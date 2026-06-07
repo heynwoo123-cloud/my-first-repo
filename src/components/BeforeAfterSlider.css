@@ -1,0 +1,288 @@
+.before-after-container {
+  max-width: 840px;
+  margin: 40px auto;
+  padding: 0 20px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.comparison-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.compare-tab-btn {
+  background: var(--surface-white);
+  border: 2px solid hsl(var(--sky-200));
+  color: hsl(var(--slate-700));
+  padding: 12px 24px;
+  font-weight: 800;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.compare-tab-btn.active {
+  background: hsl(var(--sky-500));
+  color: #ffffff;
+  border-color: hsl(var(--sky-500));
+  box-shadow: var(--shadow-md);
+}
+
+.user-upload-tab-btn {
+  border-color: hsl(var(--mint-400));
+  color: hsl(var(--mint-400));
+}
+
+.user-upload-tab-btn.active {
+  background: hsl(var(--mint-400));
+  border-color: hsl(var(--mint-400));
+  color: white;
+}
+
+/* User Uploader Panel */
+.user-uploader-panel {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px dashed hsl(var(--sky-500), 0.5);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.uploader-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.upload-box-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.upload-label {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: hsl(var(--slate-700));
+}
+
+.custom-file-upload {
+  display: inline-block;
+  padding: 10px 20px;
+  cursor: pointer;
+  background: #ffffff;
+  border: 2px solid hsl(var(--sky-500));
+  color: hsl(var(--sky-600));
+  font-weight: 800;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-sm);
+}
+
+.custom-file-upload:hover {
+  background: hsl(var(--sky-50));
+  transform: translateY(-2px);
+}
+
+.custom-file-upload input[type="file"] {
+  display: none;
+}
+
+.upload-status {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: hsl(var(--mint-400));
+}
+
+.uploader-vs {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: hsl(var(--sky-300));
+}
+
+.reset-upload-btn {
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  margin-top: 8px;
+}
+
+/* Slider Wrapper */
+.slider-wrapper {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  cursor: ew-resize;
+  user-select: none;
+  border: 2px solid hsl(var(--sky-300));
+  background: hsl(var(--slate-900));
+}
+
+.image-panel {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.after-panel {
+  width: 100%;
+  left: 0;
+  z-index: 1;
+}
+
+.before-panel {
+  left: 0;
+  z-index: 2;
+  border-right: 2px solid #ffffff;
+}
+
+/* Image styling - must match parent wrapper size exactly */
+.slider-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Before 이미지 안의 img는 부모 width에 상관없이 원래 크기로 렌더링되게 컨테이너 고정 크기를 상속해야함 */
+.before-panel .slider-img {
+  width: calc(840px - 40px); /* 패딩 제외 컨테이너 크기 강제 동기화 */
+}
+
+/* 모바일/반응형 대응 */
+@media (max-width: 840px) {
+  .slider-wrapper {
+    height: 320px;
+  }
+  .before-panel .slider-img {
+    width: 100vw;
+  }
+}
+
+/* Image Badges */
+.image-badge {
+  position: absolute;
+  bottom: 20px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  border-radius: 4px;
+  color: #ffffff;
+  z-index: 10;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+.badge-after {
+  right: 20px;
+  background: hsl(var(--mint-400));
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.badge-before {
+  left: 20px;
+  background: hsl(var(--coral-500));
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Handle Bar */
+.slider-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #ffffff;
+  z-index: 3;
+  transform: translateX(-50%);
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.handle-line {
+  flex: 1;
+}
+
+.handle-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  background: #ffffff;
+  border: 3px solid hsl(var(--sky-500));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: 0 6px 14px rgba(14, 165, 233, 0.4);
+}
+
+.handle-button span {
+  font-size: 0.72rem;
+  color: hsl(var(--sky-600));
+  font-weight: 800;
+}
+
+/* Comparison Info Box */
+.comparison-info-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  margin-top: 24px;
+  background: #ffffff;
+}
+
+.info-side {
+  flex: 1;
+}
+
+.before-side h4 {
+  color: hsl(var(--coral-500));
+  margin-bottom: 4px;
+}
+
+.after-side h4 {
+  color: hsl(var(--mint-400));
+  margin-bottom: 4px;
+}
+
+.info-side p {
+  font-size: 0.95rem;
+  color: hsl(var(--slate-700));
+  line-height: 1.5;
+}
+
+.info-divider {
+  padding: 0 20px;
+  font-size: 1.6rem;
+  color: hsl(var(--sky-300));
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .comparison-info-box {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  .info-divider {
+    transform: rotate(90deg);
+  }
+}

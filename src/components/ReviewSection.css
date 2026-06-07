@@ -1,0 +1,438 @@
+.review-feedback-section {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.review-grid-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+}
+
+@media (max-width: 900px) {
+  .review-grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reviews Panel */
+.reviews-panel {
+  padding: 32px;
+}
+
+.reviews-header {
+  margin-bottom: 24px;
+  border-bottom: 1.5px solid rgba(14, 165, 233, 0.1);
+  padding-bottom: 20px;
+}
+
+.reviews-header h3 {
+  font-size: 1.35rem;
+  margin-bottom: 16px;
+}
+
+.rating-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.rating-summary-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: hsl(var(--sky-50), 0.5);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(14, 165, 233, 0.15);
+  width: fit-content;
+}
+
+.avg-score {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: hsl(var(--sky-600));
+  font-family: 'Outfit', sans-serif;
+}
+
+.avg-stars {
+  color: #fbbf24;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+}
+
+.rating-desc {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: hsl(var(--slate-700));
+}
+
+/* 📊 92% 만족 지수 게이지 */
+.satisfaction-gauge-box {
+  flex-grow: 1;
+  max-width: 320px;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gauge-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: hsl(var(--sky-950));
+}
+
+.gauge-percentage {
+  color: hsl(var(--mint-400));
+}
+
+.gauge-bar-track {
+  width: 100%;
+  height: 12px;
+  background: hsl(var(--sky-100));
+  border-radius: 50px;
+  overflow: hidden;
+  border: 1px solid rgba(14, 165, 233, 0.15);
+}
+
+.gauge-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, hsl(var(--sky-300)) 0%, hsl(var(--mint-400)) 100%);
+  border-radius: 50px;
+  transition: width 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 480px;
+  overflow-y: auto;
+  padding-right: 8px;
+  margin-bottom: 28px;
+}
+
+.review-card {
+  background: hsl(var(--slate-50));
+  border: 1px solid hsl(var(--slate-200));
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  transition: var(--transition-smooth);
+}
+
+.review-card:hover {
+  border-color: hsl(var(--sky-300));
+  background: #ffffff;
+}
+
+.review-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.user-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-name {
+  font-size: 0.98rem;
+  color: hsl(var(--sky-950));
+}
+
+.user-housing-badge {
+  background: hsl(var(--sky-100));
+  color: hsl(var(--sky-700));
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.star-rating {
+  color: #fbbf24;
+  font-size: 0.85rem;
+}
+
+.review-content {
+  font-size: 0.92rem;
+  color: hsl(var(--slate-700));
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.review-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed rgba(14, 165, 233, 0.08);
+  padding-top: 10px;
+}
+
+.btn-like-feedback {
+  background: #ffffff;
+  border: 1.5px solid hsl(var(--sky-200));
+  color: hsl(var(--sky-700));
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  border-radius: 50px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition-bounce);
+}
+
+.btn-like-feedback:hover {
+  background: hsl(var(--sky-50));
+  transform: scale(1.05);
+}
+
+.btn-like-feedback.liked {
+  background: hsl(var(--mint-400));
+  border-color: hsl(var(--mint-400));
+  color: #ffffff;
+  animation: popBounce 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popBounce {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.review-date {
+  font-size: 0.75rem;
+  color: hsl(var(--slate-700));
+}
+
+/* Guest Lock Banner */
+.review-guest-lock-banner {
+  border: 2px dashed rgba(14, 165, 233, 0.2);
+  background: rgba(14, 165, 233, 0.03);
+  border-radius: var(--radius-md);
+  padding: 32px 24px;
+  text-align: center;
+  margin-top: 24px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.lock-icon {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+.review-guest-lock-banner h4 {
+  font-size: 1.15rem;
+  color: hsl(var(--sky-950));
+  margin-bottom: 8px;
+}
+
+.review-guest-lock-banner p {
+  font-size: 0.9rem;
+  color: hsl(var(--slate-700));
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.lock-sub-info {
+  font-weight: 700;
+  color: hsl(var(--sky-600)) !important;
+}
+
+/* Review Form */
+.review-form {
+  border-top: 1.5px solid rgba(14, 165, 233, 0.1);
+  padding-top: 24px;
+}
+
+.review-form h4 {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+  color: hsl(var(--sky-950));
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.form-field label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: hsl(var(--sky-700));
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 12px 14px;
+  border: 1.5px solid rgba(14, 165, 233, 0.2);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  background: #ffffff;
+  transition: var(--transition-smooth);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: hsl(var(--sky-500));
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+}
+
+.form-submit-btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+/* Feedback & Wiki Panel */
+.feedback-panel {
+  padding: 32px;
+}
+
+.panel-header-badge {
+  background: hsl(var(--sky-500));
+  color: white;
+  font-weight: 800;
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.feedback-subtitle {
+  color: hsl(var(--slate-700));
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.category-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.cat-tab {
+  flex: 1;
+  background: hsl(var(--slate-100));
+  border: 1px solid hsl(var(--slate-200));
+  color: hsl(var(--slate-700));
+  padding: 12px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.cat-tab.active-tip {
+  background: hsl(var(--mint-400), 0.15);
+  color: hsl(var(--mint-400));
+  border-color: hsl(var(--mint-400));
+}
+
+.cat-tab.active-error {
+  background: hsl(var(--coral-500), 0.15);
+  color: hsl(var(--coral-500));
+  border-color: hsl(var(--coral-500));
+}
+
+.feedback-submit-btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.feedback-success-toast {
+  background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+  border: 1px solid #10B981;
+  color: #065F46;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-top: 16px;
+  animation: slideUp 0.3s ease-out;
+}
+
+/* Wiki Checklist */
+.wiki-checklist-box {
+  margin-top: 32px;
+  border-top: 1.5px solid rgba(14, 165, 233, 0.1);
+  padding-top: 24px;
+}
+
+.wiki-checklist-box h4 {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  color: hsl(var(--sky-950));
+}
+
+.wiki-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wiki-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: hsl(var(--slate-700));
+}
+
+.wiki-item.checked {
+  color: hsl(var(--slate-700));
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.chk-box {
+  background: hsl(var(--slate-100));
+  border: 1.5px solid hsl(var(--slate-200));
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 900;
+  color: hsl(var(--sky-500));
+}
+
+.wiki-item.checked .chk-box {
+  background: hsl(var(--sky-500));
+  border-color: hsl(var(--sky-500));
+  color: white;
+}

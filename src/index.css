@@ -1,0 +1,326 @@
+/* ==========================================
+   쓸담 (Sseldam) Premium Design System
+   Curated HSL Sky Blue & White Palette
+   ========================================== */
+
+:root {
+  /* Harmonious Blue/Sky Palette */
+  --sky-50: 199, 89%, 96%;   /* #E0F2FE - 매우 소프트한 연하늘색 */
+  --sky-100: 200, 95%, 92%;  /* #E0F2FE 계열 */
+  --sky-200: 201, 94%, 86%;
+  --sky-300: 202, 93%, 73%;
+  --sky-500: 201, 89%, 48%;  /* #0EA5E9 - 생동감 넘치는 하늘색 */
+  --sky-600: 202, 83%, 41%;
+  --sky-700: 203, 87%, 34%;
+  --sky-950: 204, 95%, 12%;  /* 깊은 바다 같은 다크 차콜 */
+
+  /* Neutral tones */
+  --slate-50: 210, 40%, 98%;
+  --slate-100: 210, 40%, 96%;
+  --slate-200: 214, 32%, 91%;
+  --slate-700: 215, 25%, 27%;
+  --slate-900: 222, 47%, 11%;
+
+  /* Accent Color (Clean Mint / Coral Danger) */
+  --mint-400: 168, 76%, 42%;  /* 청결함을 더해줄 민트 */
+  --coral-500: 0, 84%, 60%;   /* 경고/주의용 코랄 레드 */
+
+  /* Surface & Shadows */
+  --bg-app: hsl(var(--sky-50), 0.4);
+  --surface-white: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(14, 165, 233, 0.15);
+
+  --shadow-sm: 0 2px 8px -1px rgba(14, 165, 233, 0.06);
+  --shadow-md: 0 10px 25px -5px rgba(14, 165, 233, 0.08), 0 8px 16px -6px rgba(14, 165, 233, 0.05);
+  --shadow-lg: 0 20px 40px -10px rgba(14, 165, 233, 0.12);
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Base resets & Fonts */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans KR', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-app);
+  color: hsl(var(--slate-900));
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Subtle background glowing elements */
+body::before {
+  content: '';
+  position: fixed;
+  top: -10%;
+  left: -10%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -10%;
+  right: -10%;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.08) 0%, transparent 75%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(14, 165, 233, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--sky-300));
+  border-radius: var(--radius-sm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--sky-500));
+}
+
+/* Glassmorphism containers */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-smooth);
+}
+
+/* Interactive Card styling */
+.clean-card {
+  background: var(--surface-white);
+  border: 1px solid rgba(14, 165, 233, 0.08);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-bounce);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.clean-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: hsl(var(--sky-300));
+}
+
+.clean-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, hsl(var(--sky-300)), hsl(var(--sky-500)));
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+.clean-card:hover::after {
+  opacity: 1;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, hsl(var(--sky-500)) 0%, hsl(var(--sky-600)) 100%);
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: 0 4px 14px 0 rgba(14, 165, 233, 0.3);
+  transition: var(--transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px 0 rgba(14, 165, 233, 0.45);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--surface-white);
+  color: hsl(var(--sky-600));
+  border: 1.5px solid hsl(var(--sky-300));
+  padding: 11px 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-secondary:hover {
+  background: hsl(var(--sky-50), 0.5);
+  border-color: hsl(var(--sky-500));
+}
+
+/* Header & Typography */
+h1, h2, h3, h4 {
+  font-weight: 700;
+  color: hsl(var(--sky-950));
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, hsl(var(--sky-600)) 0%, hsl(var(--sky-500)) 50%, hsl(var(--mint-400)) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Accessibility Overlay styling */
+.access-overlay-text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.85);
+  color: #ffffff;
+  padding: 16px 24px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  z-index: 10;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   ♿ 전역 큰글씨 접근성 모드 (.large-text-mode)
+   ========================================== */
+body.large-text-mode {
+  font-size: 1.25rem !important;
+}
+
+body.large-text-mode h1,
+body.large-text-mode .brand-title {
+  font-size: 2.2rem !important;
+}
+
+body.large-text-mode h2,
+body.large-text-mode .hero-title {
+  font-size: 2.8rem !important;
+}
+
+body.large-text-mode h3,
+body.large-text-mode .housing-selector-container h2,
+body.large-text-mode .zone-selector-container h2,
+body.large-text-mode .left-header h3 {
+  font-size: 1.8rem !important;
+}
+
+body.large-text-mode p,
+body.large-text-mode .hero-subtitle,
+body.large-text-mode .user-welcome,
+body.large-text-mode .left-header p,
+body.large-text-mode .no-deep-dive-text {
+  font-size: 1.25rem !important;
+  line-height: 1.8 !important;
+}
+
+body.large-text-mode .btn-primary,
+body.large-text-mode .btn-secondary,
+body.large-text-mode .access-btn,
+body.large-text-mode .situation-btn,
+body.large-text-mode .step-nav-dot,
+body.large-text-mode .housing-card,
+body.large-text-mode .zone-card {
+  font-size: 1.2rem !important;
+  padding: 16px 28px !important;
+}
+
+body.large-text-mode .dot-title {
+  font-size: 1.2rem !important;
+}
+
+body.large-text-mode .dot-number {
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 1.1rem !important;
+}
+
+body.large-text-mode .step-description-text {
+  font-size: 1.35rem !important;
+  line-height: 1.9 !important;
+}
+
+body.large-text-mode .warning-text {
+  font-size: 1.2rem !important;
+}
+
+body.large-text-mode .tool-tag {
+  font-size: 1.1rem !important;
+  padding: 8px 16px !important;
+}
+
+body.large-text-mode .accessibility-large-text {
+  font-size: 1.5rem !important;
+  line-height: 1.9 !important;
+}
+
+body.large-text-mode .trigger-title {
+  font-size: 1.15rem !important;
+}
+
+body.large-text-mode .accordion-content {
+  font-size: 1.15rem !important;
+  line-height: 1.7 !important;
+}
+
+body.large-text-mode .access-overlay-text {
+  font-size: 1.35rem !important;
+  padding: 20px 30px !important;
+}
+
+body.large-text-mode .subtitle-text {
+  font-size: 1.35rem !important;
+  line-height: 1.8 !important;
+}
+
