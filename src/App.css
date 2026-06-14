@@ -653,7 +653,8 @@
   .app-interactive-section,
   .app-footer,
   .print-run-btn,
-  .print-housing-nav {
+  .print-housing-nav,
+  .print-filter-panel {
     display: none !important;
   }
   .app-container {

@@ -11,13 +11,30 @@ export default function AuthModal({ onLogin, onClose }) {
       alert('이름이나 닉네임을 입력해 주세요!');
       return;
     }
-    // 회원 입장
-    onLogin({ 
-      username: trimmed, 
-      email: `${trimmed}@sseldam.com`, 
-      housingType: 'oneroom', 
-      role: 'user' 
-    });
+    
+    const loginData = {
+      username: trimmed,
+      email: `${trimmed}@sseldam.com`,
+      housingType: 'oneroom',
+      role: 'user'
+    };
+
+    fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify(loginData)
+    })
+      .then(res => {
+        if (!res.ok) throw new Error('API server returned error');
+        return res.json();
+      })
+      .then(userInfo => {
+        onLogin(userInfo);
+      })
+      .catch(err => {
+        console.warn('API 로그인 실패, 클라이언트 로컬 세션으로 시작합니다:', err);
+        onLogin(loginData);
+      });
   };
 
   const handleGuest = () => {

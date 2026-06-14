@@ -19,11 +19,30 @@ export default function App() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [selectedHousing, setSelectedHousing] = useState(null);
   const [selectedZone, setSelectedZone] = useState(null);
+  const [selectedChaos, setSelectedChaos] = useState(null);
   const [quizStarted, setQuizStarted] = useState(false);
 
   // 접근성 및 데이터 절약 피처
   const [largeFontMode, setLargeFontMode] = useState(false);
   const [offlineMode, setOfflineMode] = useState(false);
+
+  // 인쇄/출력 대상 선택 상태
+  const [printSelection, setPrintSelection] = useState(() => {
+    const initial = {};
+    HOUSING_TYPES.forEach(h => {
+      initial[h.id] = {
+        enabled: true,
+        zones: {}
+      };
+      const data = CLEANING_DATA[h.id];
+      if (data && data.zones) {
+        data.zones.forEach(z => {
+          initial[h.id].zones[z.id] = true;
+        });
+      }
+    });
+    return initial;
+  });
 
   // 실시간 날씨 대시보드 상태
   const [weather, setWeather] = useState({
@@ -213,6 +232,7 @@ export default function App() {
     localStorage.removeItem('sseldam_user');
     setSelectedHousing(null);
     setSelectedZone(null);
+    setSelectedChaos(null);
     setOfflineMode(false);
     setQuizStarted(false);
   };
@@ -220,6 +240,7 @@ export default function App() {
   const resetFlow = () => {
     setSelectedZone(null);
     setSelectedHousing(null);
+    setSelectedChaos(null);
     setQuizStarted(false);
     setOfflineMode(false); // 홈으로 돌아갈 때 한눈에 보기/인쇄 상태도 꺼줍니다.
     window.scrollTo({ top: 0, behavior: 'smooth' }); // 화면 맨 위로 부드럽게 스크롤
@@ -228,7 +249,71 @@ export default function App() {
   const handleResetWizard = () => {
     setSelectedHousing(null);
     setSelectedZone(null);
+    setSelectedChaos(null);
     setQuizStarted(true);
+  };
+
+  // 인쇄 구역 선택 토글 핸들러
+  const handleToggleHousingPrint = (housingId) => {
+    setPrintSelection(prev => {
+      const current = prev[housingId] || { enabled: true, zones: {} };
+      return {
+        ...prev,
+        [housingId]: {
+          ...current,
+          enabled: !current.enabled
+        }
+      };
+    });
+  };
+
+  const handleToggleZonePrint = (housingId, zoneId) => {
+    setPrintSelection(prev => {
+      const current = prev[housingId] || { enabled: true, zones: {} };
+      const currentZones = { ...current.zones };
+      currentZones[zoneId] = currentZones[zoneId] === false ? true : false;
+      return {
+        ...prev,
+        [housingId]: {
+          ...current,
+          zones: currentZones
+        }
+      };
+    });
+  };
+
+  const handleSelectAllPrint = () => {
+    setPrintSelection(prev => {
+      const updated = {};
+      Object.keys(prev).forEach(hId => {
+        const zones = {};
+        const data = CLEANING_DATA[hId];
+        if (data && data.zones) {
+          data.zones.forEach(z => {
+            zones[z.id] = true;
+          });
+        }
+        updated[hId] = { enabled: true, zones };
+      });
+      return updated;
+    });
+  };
+
+  const handleDeselectAllPrint = () => {
+    setPrintSelection(prev => {
+      const updated = {};
+      Object.keys(prev).forEach(hId => {
+        const zones = {};
+        const data = CLEANING_DATA[hId];
+        if (data && data.zones) {
+          data.zones.forEach(z => {
+            zones[z.id] = false;
+          });
+        }
+        updated[hId] = { enabled: false, zones };
+      });
+      return updated;
+    });
   };
 
   // (구형 AI 처방 진단기 로직 제거 - CleaningWizard로 통합)
@@ -341,18 +426,89 @@ export default function App() {
               </button>
             </div>
 
+            {/* 🎨 공간 선택 인쇄 필터 판넬 (인쇄 시 숨김처리) */}
+            <div className="print-filter-panel glass-panel" style={{ padding: '20px', borderRadius: '12px', background: '#f8fafc', border: '1px solid #e2e8f0', marginBottom: '24px', textAlign: 'left' }}>
+              <h3 style={{ margin: '0 0 8px 0', fontSize: '1.1rem', color: '#0f172a', fontWeight: '800' }}>
+                🖨️ 인쇄/출력 구역 및 공간 선택
+              </h3>
+              <p style={{ margin: '0 0 16px 0', fontSize: '0.88rem', color: '#475569', lineHeight: '1.5' }}>
+                원하는 주거 유형과 세부 구역을 체크하세요. 체크된 항목들만 화면에 보여지며, 인쇄 시에도 해당 내용만 출력됩니다.
+              </p>
+              
+              <div style={{ display: 'flex', gap: '12px', marginBottom: '16px', flexWrap: 'wrap' }}>
+                <button 
+                  onClick={handleSelectAllPrint} 
+                  className="accessibility-btn" 
+                  style={{ padding: '6px 12px', fontSize: '0.8rem', background: '#e0f2fe', color: '#0369a1', borderColor: '#bae6fd' }}
+                >
+                  ☑️ 전체 선택
+                </button>
+                <button 
+                  onClick={handleDeselectAllPrint} 
+                  className="accessibility-btn" 
+                  style={{ padding: '6px 12px', fontSize: '0.8rem', background: '#fee2e2', color: '#b91c1c', borderColor: '#fecaca' }}
+                >
+                  ⬛ 전체 해제
+                </button>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
+                {HOUSING_TYPES.map(h => {
+                  const data = CLEANING_DATA[h.id];
+                  if (!data) return null;
+                  const selection = printSelection[h.id] || { enabled: true, zones: {} };
+                  
+                  return (
+                    <div key={h.id} style={{ padding: '12px', background: '#ffffff', borderRadius: '8px', border: selection.enabled ? '1px solid #cbd5e1' : '1px dashed #e2e8f0', opacity: selection.enabled ? 1 : 0.6 }}>
+                      <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold', cursor: 'pointer', marginBottom: '8px', color: selection.enabled ? '#1e293b' : '#94a3b8' }}>
+                        <input 
+                          type="checkbox" 
+                          checked={selection.enabled}
+                          onChange={() => handleToggleHousingPrint(h.id)}
+                          style={{ width: '16px', height: '16px', accentColor: '#0ea5e9' }}
+                        />
+                        <span style={{ fontSize: '0.95rem' }}>{h.icon} {h.name}</span>
+                      </label>
+                      
+                      {selection.enabled && data.zones && (
+                        <div style={{ paddingLeft: '24px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                          {data.zones.map(z => {
+                            const isZoneChecked = selection.zones[z.id] !== false;
+                            return (
+                              <label key={z.id} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem', cursor: 'pointer', color: '#475569' }}>
+                                <input 
+                                  type="checkbox" 
+                                  checked={isZoneChecked}
+                                  onChange={() => handleToggleZonePrint(h.id, z.id)}
+                                  style={{ accentColor: '#0ea5e9' }}
+                                />
+                                <span>📍 {z.name}</span>
+                              </label>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="print-housing-nav">
               <span className="nav-label">주거형태 이동:</span>
-              {HOUSING_TYPES.map(h => (
+              {HOUSING_TYPES.filter(h => printSelection[h.id]?.enabled).map(h => (
                 <a key={h.id} href={`#print-${h.id}`} className="print-nav-link">
                   {h.name}
                 </a>
               ))}
             </div>
 
-            {HOUSING_TYPES.map(h => {
+            {HOUSING_TYPES.filter(h => printSelection[h.id]?.enabled).map(h => {
               const data = CLEANING_DATA[h.id];
               if (!data) return null;
+
+              const filteredZones = data.zones.filter(z => printSelection[h.id]?.zones[z.id] !== false);
+              if (filteredZones.length === 0) return null;
 
               return (
                 <div key={h.id} id={`print-${h.id}`} className="print-housing-block">
@@ -360,7 +516,7 @@ export default function App() {
                     {h.icon} {h.name} 주거형태 청소 도면 ({data.title})
                   </h3>
                   
-                  {data.zones.map(z => (
+                  {filteredZones.map(z => (
                     <div key={z.id} className="print-zone-block">
                       <h4 className="print-zone-title">
                         📍 {z.icon} {z.name} 구역 ({z.desc})
@@ -393,9 +549,10 @@ export default function App() {
             {quizStarted && !selectedHousing && !selectedZone && (
               <CleaningWizard
                 weather={weather}
-                onSelectGuide={(housingId, zoneId) => {
+                onSelectGuide={(housingId, zoneId, chaosLevel) => {
                   setSelectedHousing(housingId);
                   setSelectedZone(zoneId);
+                  setSelectedChaos(chaosLevel);
                 }}
               />
             )}
@@ -405,6 +562,7 @@ export default function App() {
               <CleaningGuide
                 housingId={selectedHousing}
                 zoneId={selectedZone}
+                chaos={selectedChaos}
                 onBack={() => setSelectedZone(null)}
                 onResetWizard={handleResetWizard}
                 onGoHome={resetFlow}

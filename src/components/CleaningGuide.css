@@ -1107,6 +1107,67 @@
   transform: rotate(45deg);
 }
 
+/* --- Barrier-free Simulator Video Playback Effects --- */
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes panZoom {
+  0% {
+    transform: scale(1.0) translate(0%, 0%);
+  }
+  100% {
+    transform: scale(1.08) translate(-1.2%, -0.8%);
+  }
+}
+
+.visual-frame-image.playing-animation {
+  animation: panZoom 10s ease-in-out infinite alternate;
+}
+
+.video-scanline-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.15) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.video-scanline-overlay::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(14, 165, 233, 0.75);
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.9);
+  pointer-events: none;
+  animation: scanSweep 4s linear infinite;
+}
+
+@keyframes scanSweep {
+  0% { top: -4px; }
+  100% { top: 100%; }
+}
+
+.paused-badge {
+  color: #f59e0b !important;
+  font-weight: 800;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
 
 
 

@@ -41,26 +41,54 @@ export default function ReviewSection({ user }) {
   // 꿀팁 제보 / 오류 체크 상태
   const [tipCategory, setTipCategory] = useState('tip'); // tip, error
   const [tipText, setTipText] = useState('');
+  const [feedbackZone, setFeedbackZone] = useState('');
   const [feedbackSuccess, setFeedbackSuccess] = useState(false);
 
-  // 클릭된 추천 저장 (새로고침 전까지 중복 추천 방지 시뮬)
-  const [likedReviews, setLikedReviews] = useState([]);
-
+  // 로그인 유저 이름을 작성자 필드에 자동 연동
   useEffect(() => {
-    const savedReviews = localStorage.getItem('sseldam_reviews');
-    if (savedReviews) {
-      setReviews(JSON.parse(savedReviews));
+    if (user && user.username) {
+      setName(user.username);
     } else {
-      // DEFAULT_REVIEWS 에 likes 필드 포함하여 저장
-      setReviews(DEFAULT_REVIEWS);
-      localStorage.setItem('sseldam_reviews', JSON.stringify(DEFAULT_REVIEWS));
+      setName('');
     }
+  }, [user]);
+
+  // 클릭된 추천 저장 (새로고침 후에도 중복 추천을 방지하기 위해 로컬스토리지 연동)
+  const [likedReviews, setLikedReviews] = useState(() => {
+    try {
+      const saved = localStorage.getItem('sseldam_liked_reviews');
+      return saved ? JSON.parse(saved) : [];
+    } catch (e) {
+      return [];
+    }
+  });
+
+  // 1. 서버에서 후기 데이터 조회 (실패 시 로컬스토리지 폴백)
+  useEffect(() => {
+    fetch('/api/reviews')
+      .then(res => {
+        if (!res.ok) throw new Error('API server returned error');
+        return res.json();
+      })
+      .then(data => {
+        setReviews(data);
+      })
+      .catch(err => {
+        console.warn('API 서버 연결 실패, 로컬 스토리지로 복구합니다:', err);
+        const savedReviews = localStorage.getItem('sseldam_reviews');
+        if (savedReviews) {
+          setReviews(JSON.parse(savedReviews));
+        } else {
+          setReviews(DEFAULT_REVIEWS);
+          localStorage.setItem('sseldam_reviews', JSON.stringify(DEFAULT_REVIEWS));
+        }
+      });
   }, []);
 
+  // 2. 후기 추가 요청
   const handleAddReview = (e) => {
     e.preventDefault();
 
-    // 비회원 및 게스트 회원 작성 시도 차단
     if (!user || user.role === 'guest') {
       alert('⚠️ 후기 작성을 위해서는 로그인이 필요합니다. 우측 상단 로그인 버튼을 이용해 주세요!');
       return;
@@ -72,56 +100,113 @@ export default function ReviewSection({ user }) {
     }
 
     const newReview = {
-      id: Date.now(),
       name,
       housing: housing === 'oneroom' ? '원룸' : housing === 'semi-basement' ? '반지하' : housing === 'apartment' ? '아파트' : housing === 'house' ? '단독주택' : '다락방',
       rating: Number(rating),
-      likes: 0,
-      date: new Date().toISOString().split('T')[0],
       content
     };
 
-    const updated = [newReview, ...reviews];
-    setReviews(updated);
-    localStorage.setItem('sseldam_reviews', JSON.stringify(updated));
-
-    setName('');
-    setContent('');
-    alert('후기가 정상적으로 등록되었습니다. 다른 사용자에게 큰 신뢰를 줍니다! 🌟');
+    fetch('/api/reviews', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify(newReview)
+    })
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to post review');
+        return res.json();
+      })
+      .then(savedReview => {
+        setReviews(prev => [savedReview, ...prev]);
+        setName(user ? user.username : '');
+        setContent('');
+        alert('후기가 정상적으로 서버에 안전하게 등록되었습니다! 🌟');
+      })
+      .catch(err => {
+        console.warn('서버 저장 실패로 로컬에 임시 저장합니다:', err);
+        const fallbackReview = {
+          id: Date.now(),
+          ...newReview,
+          likes: 0,
+          date: new Date().toISOString().split('T')[0]
+        };
+        const updated = [fallbackReview, ...reviews];
+        setReviews(updated);
+        localStorage.setItem('sseldam_reviews', JSON.stringify(updated));
+        setName(user ? user.username : '');
+        setContent('');
+        alert('서버 저장 실패로 임시로 로컬 스토리지에 등록되었습니다! 🌟');
+      });
   };
 
+  // 3. 좋아요 추천 요청
   const handleLike = (id) => {
     if (likedReviews.includes(id)) {
       alert('이미 도움이 되었다고 체크하셨습니다! 👍');
       return;
     }
 
-    const updated = reviews.map((rev) => {
-      if (rev.id === id) {
-        return { ...rev, likes: (rev.likes || 0) + 1 };
-      }
-      return rev;
-    });
+    fetch('/api/reviews/like', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id })
+    })
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to like review');
+        setReviews(prev => prev.map(r => r.id === id ? { ...r, likes: (r.likes || 0) + 1 } : r));
+        const updatedLiked = [...likedReviews, id];
+        setLikedReviews(updatedLiked);
+        localStorage.setItem('sseldam_liked_reviews', JSON.stringify(updatedLiked));
+      })
+      .catch(err => {
+        console.warn('추천 서버 연결 실패, 로컬 처리합니다:', err);
+        const updated = reviews.map((rev) => {
+          if (rev.id === id) {
+            return { ...rev, likes: (rev.likes || 0) + 1 };
+          }
+          return rev;
+        });
+        setReviews(updated);
+        localStorage.setItem('sseldam_reviews', JSON.stringify(updated));
+        const updatedLiked = [...likedReviews, id];
+        setLikedReviews(updatedLiked);
+        localStorage.setItem('sseldam_liked_reviews', JSON.stringify(updatedLiked));
+      });
 
-    setReviews(updated);
-    localStorage.setItem('sseldam_reviews', JSON.stringify(updated));
-    setLikedReviews([...likedReviews, id]);
-
-    // 가상 진동 피드백
     if (navigator.vibrate) {
       navigator.vibrate(30);
     }
   };
 
+  // 4. 개선 정보 및 꿀팁 제안 피드백 요청
   const handleFeedbackSubmit = (e) => {
     e.preventDefault();
     if (!tipText) return;
 
-    setFeedbackSuccess(true);
-    setTipText('');
-    setTimeout(() => {
-      setFeedbackSuccess(false);
-    }, 4000);
+    const feedbackData = {
+      category: tipCategory,
+      zone: feedbackZone.trim() || '일반',
+      content: tipText
+    };
+
+    fetch('/api/feedback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify(feedbackData)
+    })
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to send feedback');
+        setFeedbackSuccess(true);
+        setTipText('');
+        setFeedbackZone('');
+        setTimeout(() => setFeedbackSuccess(false), 4000);
+      })
+      .catch(err => {
+        console.warn('피드백 서버 전송 실패, 로컬 피드백만 띄웁니다:', err);
+        setFeedbackSuccess(true);
+        setTipText('');
+        setFeedbackZone('');
+        setTimeout(() => setFeedbackSuccess(false), 4000);
+      });
   };
 
   const avgRating = reviews.length > 0
@@ -209,6 +294,7 @@ export default function ReviewSection({ user }) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
+                    disabled={!!user}
                   />
                 </div>
                 <div className="form-field">
@@ -280,7 +366,12 @@ export default function ReviewSection({ user }) {
 
             <div className="form-field">
               <label>제안할 세부 구역 (예: 반지하 창틀, 원룸 하수구)</label>
-              <input type="text" placeholder="예: 원룸 주방 인덕션" />
+              <input
+                type="text"
+                placeholder="예: 원룸 주방 인덕션"
+                value={feedbackZone}
+                onChange={(e) => setFeedbackZone(e.target.value)}
+              />
             </div>
 
             <div className="form-field">
